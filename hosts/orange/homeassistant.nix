@@ -1,6 +1,12 @@
+{ inputs, ... }:
+let
+  inherit (inputs)
+    self
+    ;
+in
 {
   flake.nixosModules."orange-homeassistant" =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     let
       imageName = "homeassistant/home-assistant";
       imageVersion = "2026.11.1";
@@ -44,72 +50,20 @@
 
     in
     {
-      # Root service
-      # When started, this will automatically create all resources and start
-      # the containers. When stopped, this will teardown all resources.
-      systemd.targets."docker-homeassistant-root" = {
-        unitConfig = {
-          Description = "Root target for homeassistant.";
-        };
-        wantedBy = [ "multi-user.target" ];
+      imports = [
+        self.nixosModules.garden
+      ];
+
+      garden.borgbackup.jobs."homeassistant" = {
+        paths = [ "/root/homeassistant" ];
+        startAt = "*-*-* 04:40:00";
       };
 
-      # Networks
-      systemd.services."docker-network-homeassistant" = {
-        path = [ pkgs.docker ];
-        serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-          ExecStop = "${pkgs.docker}/bin/docker network rm -f homeassistant";
-        };
-        script = ''
-          ${pkgs.docker}/bin/docker network inspect homeassistant || \
-          ${pkgs.docker}/bin/docker network create homeassistant
-        '';
-        partOf = [ "docker-homeassistant-root.target" ];
-        wantedBy = [ "docker-homeassistant-root.target" ];
-      };
-
-      # Services that start/stop root group
-      systemd.services."stop-docker-homeassistant-root" = {
-        path = [ pkgs.systemd ];
-        description = "Stops the entire Homeassisntant group.";
-        serviceConfig = {
-          Type = "oneshot";
-          ExecStart = "${pkgs.systemd}/bin/systemctl stop docker-homeassistant-root.target";
-        };
-      };
-      systemd.services."start-docker-homeassistant-root" = {
-        path = [ pkgs.systemd ];
-        description = "Starts the entire Homeassisntant group.";
-        serviceConfig = {
-          Type = "oneshot";
-          ExecStart = "${pkgs.systemd}/bin/systemctl start docker-homeassistant-root.target";
-        };
-      };
-      systemd.timers."stop-docker-homeassistant-root" = {
-        description = "Timer to stop the Homeassisntant stack at 4:40 am.";
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          OnCalendar = "*-*-* 04:30:00";
-          Unit = "stop-docker-homeassistant-root.service";
-          Persistent = true;
-        };
-      };
-      systemd.timers."start-docker-homeassistant-root" = {
-        description = "Timer to start the Homeassisntant stack at 5:00 am.";
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          OnCalendar = "*-*-* 05:00:00";
-          Unit = "start-docker-homeassistant-root.service";
-          Persistent = true;
-        };
-      };
+      garden.docker.networks."homeassistant".enable = true;
 
       # We should prune old media files from Home Assistant to avoid filling up the disk
       systemd.services."prune-old-media" = {
         description = "Prune old media files from Home Assistant.";
-        path = [ pkgs.findutils ];
         serviceConfig = {
           Type = "oneshot";
           ProtectHome = false;
@@ -128,36 +82,12 @@
         };
       };
 
-      # Manual homeassistant service
-      systemd.services."docker-homeassistant" = {
-        serviceConfig = {
-          Restart = lib.mkOverride 90 "always";
-        };
-        after = [
-          "upsert-homeassistant-config.service"
-          "docker-network-cloudflare-tunnel.service"
-          "docker-network-homeassistant.service"
-        ];
-        requires = [
-          "upsert-homeassistant-config.service"
-          "docker-network-cloudflare-tunnel.service"
-          "docker-network-homeassistant.service"
-        ];
-        partOf = [
-          "docker-cloudflare-tunnel-root.target"
-          "docker-homeassistant-root.target"
-        ];
-        wantedBy = [
-          "docker-cloudflare-tunnel-root.target"
-          "docker-homeassistant-root.target"
-        ];
-      };
-
       preservation.preserveAt."/persistent" = {
         directories = [
           rootDir
         ];
       };
+
       systemd.tmpfiles.rules = map (file: "f ${rootDir}/config/${file} 0640 root root -") [
         "automations.yaml"
         "scenes.yaml"
@@ -172,7 +102,6 @@
       ];
       systemd.services."upsert-homeassistant-config" = {
         description = "Enforce Home Assistant configuration.yaml from Nix store";
-        path = [ pkgs.coreutils ];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
@@ -182,13 +111,13 @@
           ${pkgs.coreutils}/bin/cp -f ${haConfig} ${rootDir}/config/configuration.yaml;
           ${pkgs.coreutils}/bin/chmod 0640 ${rootDir}/config/configuration.yaml;
         '';
-        partOf = [ "docker-homeassistant-root.target" ];
-        wantedBy = [ "docker-homeassistant-root.target" ];
+        after = [ "systemd-tmpfiles-setup.service" ];
+        wantedBy = [ "multi-user.target" ];
       };
 
       networking.firewall.allowedTCPPorts = [ 8123 ];
 
-      virtualisation.oci-containers.containers."homeassistant" = {
+      garden.docker.containers."homeassistant" = {
         image = image;
         imageFile = imageFile;
         volumes =
@@ -209,6 +138,13 @@
         extraOptions = [
           "--network=host"
         ];
+        customOptions = {
+          startAt = "*-*-* 05:00:00";
+          stopAt = "*-*-* 04:30:00";
+          dependsOnService = [
+            "upsert-homeassistant-config"
+          ];
+        };
       };
     };
 }

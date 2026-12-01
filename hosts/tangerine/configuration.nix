@@ -32,6 +32,7 @@ in
         self.nixosModules."${hostname}-disk-config"
         self.nixosModules."${hostname}-preservation"
         self.nixosModules."${hostname}-networking"
+        self.nixosModules."${hostname}-mazaltur"
 
         self.nixosModules.nix
         self.nixosModules.docker

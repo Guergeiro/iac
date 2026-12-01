@@ -26,21 +26,6 @@ in
   };
 
   config = {
-    systemd.targets =
-      lib.mapAttrs
-        (name: _: {
-          unitConfig = {
-            Description = "Root target for ${name} network.";
-          };
-          wantedBy = [ "multi-user.target" ];
-        })
-        (
-          lib.mapAttrs' (name: cfg: {
-            name = "docker-network-${name}-root";
-            value = cfg;
-          }) networks
-        );
-
     systemd.services = lib.mapAttrs' (
       name: cfg:
       let
@@ -58,6 +43,7 @@ in
       {
         name = "docker-network-${name}";
         value = lib.mkIf cfg.enable {
+          description = "Docker network ${name}";
           serviceConfig = {
             Type = "oneshot";
             RemainAfterExit = true;
@@ -74,8 +60,7 @@ in
           requires = [
             "docker.service"
           ];
-          partOf = [ "docker-network-${name}-root.target" ];
-          wantedBy = [ "docker-network-${name}-root.target" ];
+          wantedBy = [ "multi-user.target" ];
         };
       }
     ) networks;

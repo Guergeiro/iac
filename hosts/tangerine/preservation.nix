@@ -10,6 +10,10 @@
             directory = "/var/lib/nixos";
             inInitrd = true;
           }
+          {
+            directory = "/var/lib/docker";
+            configureParent = true;
+          }
         ];
 
         files = [

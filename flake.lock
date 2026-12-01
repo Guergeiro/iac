@@ -144,6 +144,22 @@
         "type": "github"
       }
     },
+    "default-browser": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788492016,
+        "narHash": "sha256-0g0KyGOvSiMXOnTSPTrh0G2JQXGlvRMZOjbk6+J5Ifw=",
+        "owner": "macadmins",
+        "repo": "default-browser",
+        "rev": "e1ca742a894fb7aef0e0fe6a2ac39c7a7c617f88",
+        "type": "github"
+      },
+      "original": {
+        "owner": "macadmins",
+        "repo": "default-browser",
+        "type": "github"
+      }
+    },
     "deploy-rs": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -212,6 +228,7 @@
         "ddc-filter-converter_remove_overlap": "ddc-filter-converter_remove_overlap",
         "ddc-source-rg": "ddc-source-rg",
         "ddc-source-vsnip": "ddc-source-vsnip",
+        "default-browser": "default-browser",
         "diffconflicts": "diffconflicts",
         "flake-parts": [
           "flake-parts"
@@ -252,11 +269,11 @@
         "vim-smartpairs": "vim-smartpairs"
       },
       "locked": {
-        "lastModified": 1795297111,
-        "narHash": "sha256-ciosRHObWLwebmWoCkzc7vh2FQoIJJ8emFaSd7HQDVk=",
+        "lastModified": 1796162718,
+        "narHash": "sha256-+3YFHez55jzEh2eREbSdC4XF4AW+LrBbWko76lACQzc=",
         "ref": "refs/heads/master",
-        "rev": "aacbdc3d2b65d5030765f6d68d80073063275290",
-        "revCount": 539,
+        "rev": "29c795b37bb6625138a97cada0b419e03dcaad9c",
+        "revCount": 545,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/guergeiro/dotfiles.git"
