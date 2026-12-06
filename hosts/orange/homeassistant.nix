@@ -50,10 +50,6 @@ in
 
     in
     {
-      imports = [
-        self.nixosModules.garden
-      ];
-
       garden.borgbackup.jobs."homeassistant" = {
         paths = [ "/root/homeassistant" ];
         startAt = "*-*-* 04:40:00";

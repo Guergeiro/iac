@@ -27,6 +27,7 @@ in
         agenix.nixosModules.default
         disko.nixosModules.disko
         preservation.nixosModules.default
+        self.nixosModules.garden
 
         self.nixosModules."${hostname}-hardware-configuration"
         self.nixosModules."${hostname}-disk-config"

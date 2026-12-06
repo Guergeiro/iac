@@ -230,6 +230,7 @@
         "ddc-source-vsnip": "ddc-source-vsnip",
         "default-browser": "default-browser",
         "diffconflicts": "diffconflicts",
+        "firefox-dracula": "firefox-dracula",
         "flake-parts": [
           "flake-parts"
         ],
@@ -249,6 +250,7 @@
         ],
         "nur": "nur",
         "opencode-dracula": "opencode-dracula",
+        "qtile-dracula": "qtile-dracula",
         "rofi-dracula": "rofi-dracula",
         "scalpel": "scalpel",
         "starship-dracula": "starship-dracula",
@@ -266,11 +268,11 @@
         "vim-smartpairs": "vim-smartpairs"
       },
       "locked": {
-        "lastModified": 1796558848,
-        "narHash": "sha256-7sQ9r78qfTHAcwLcP5HsBeaXWZWyaliCiCe+I7LERkQ=",
+        "lastModified": 1796901605,
+        "narHash": "sha256-cfAihtQ+YZehInLDU6sLCv7IKEM9dVn9+dpvyw7igdQ=",
         "ref": "refs/heads/master",
-        "rev": "e3ea764141705cda206f431fe03abd118edf7a2b",
-        "revCount": 552,
+        "rev": "b266105a9edee434e84fa4caceacfa2a409f297b",
+        "revCount": 557,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/guergeiro/dotfiles.git"
@@ -278,6 +280,22 @@
       "original": {
         "type": "git",
         "url": "ssh://git@github.com/guergeiro/dotfiles.git"
+      }
+    },
+    "firefox-dracula": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1738853661,
+        "narHash": "sha256-NvZMHuGx73vUEPLh3YH/M+pLxYhQHZwGCT4pwjl2uCo=",
+        "owner": "dracula",
+        "repo": "firefox",
+        "rev": "1a53978f03e83e6c263feb2d75d4cfb58365a0fe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dracula",
+        "repo": "firefox",
+        "type": "github"
       }
     },
     "flake-compat": {
@@ -722,6 +740,22 @@
       "original": {
         "owner": "nix-community",
         "repo": "preservation",
+        "type": "github"
+      }
+    },
+    "qtile-dracula": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1732575177,
+        "narHash": "sha256-nPPfvW44QEE65+NrPoQETK06YiDFTZvfNq3jn5jyuO4=",
+        "owner": "dracula",
+        "repo": "qtile",
+        "rev": "b0d77d1808bb4dfe694730223b4113c706b85807",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dracula",
+        "repo": "qtile",
         "type": "github"
       }
     },
