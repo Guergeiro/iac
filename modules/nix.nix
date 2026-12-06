@@ -3,7 +3,7 @@ let
   createConfig = pkgs: lib: {
     # Necessary for using flakes on this system.
     nix = {
-      settings.experimental-features = "nix-command flakes";
+      settings.experimental-features = [ "nix-command flakes" ];
       optimise.automatic = true;
       gc = lib.mkMerge [
         {

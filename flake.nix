@@ -4,12 +4,10 @@
   inputs = {
     self.submodules = true;
 
-    # Platform-specific nixpkgs channels
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    nix-darwin.url = "github:guergeiro/nix-darwin?ref=nix-darwin-26.05";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
+    nix-darwin.url = "github:nix-darwin/nix-darwin?ref=nix-darwin-26.11";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     import-tree.url = "github:denful/import-tree";
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -40,13 +38,12 @@
       flake = false;
     };
 
-    home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
+    home-manager.url = "github:nix-community/home-manager?ref=release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # Need to use git+ssh to work around: https://github.com/NixOS/nix/issues/13571
     dotfiles.url = "git+ssh://git@github.com/guergeiro/dotfiles.git";
     dotfiles.inputs.nixpkgs.follows = "nixpkgs";
-    dotfiles.inputs.nixpkgs-darwin.follows = "nixpkgs-darwin";
     dotfiles.inputs.home-manager.follows = "home-manager";
     dotfiles.inputs.nix-secrets.follows = "nix-secrets";
     dotfiles.inputs.agenix.follows = "agenix";
