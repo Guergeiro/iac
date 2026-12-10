@@ -24,9 +24,6 @@ let
   createSharedWorkstationConfig =
     pkgs: lib: host: hostname:
     let
-      darwinUpdateCmd = "sudo darwin-rebuild switch --flake .#${hostname}";
-      nixosUpdateCmd = "nixos-rebuild switch --flake .#${hostname} --sudo";
-
       envVars = host.environment or { };
     in
     {
@@ -36,9 +33,6 @@ let
       fonts.packages = [
         pkgs.nerd-fonts.fantasque-sans-mono
       ];
-
-      environment.shellAliases.update =
-        if pkgs.stdenv.hostPlatform.isDarwin then darwinUpdateCmd else nixosUpdateCmd;
 
       environment.variables = lib.mkMerge [
         envVars
