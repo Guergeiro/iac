@@ -1,18 +1,8 @@
-{ inputs, ... }:
-let
-  inherit (inputs)
-    self
-    ;
-in
+{ ... }:
 {
   flake.nixosModules."orange-homeassistant" =
-    { pkgs, ... }:
+    { pkgs, config, ... }:
     let
-      imageName = "homeassistant/home-assistant";
-      imageVersion = "2026.11.1";
-      image = "${imageName}:${imageVersion}";
-      imageFile = null;
-
       rootDir = "/root/homeassistant";
 
       haConfig = pkgs.writeText "configuration.yaml" ''
@@ -114,8 +104,7 @@ in
       networking.firewall.allowedTCPPorts = [ 8123 ];
 
       garden.docker.containers."homeassistant" = {
-        image = image;
-        imageFile = imageFile;
+        image = config.docker-images.homeassistant;
         volumes =
           (map (folder: "${rootDir}/${folder}:/${folder}") [
             "config"

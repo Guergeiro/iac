@@ -31,6 +31,11 @@
             how = "symlink";
             configureParent = true;
           }
+          {
+            file = "/etc/ssh/ssh_host_ecdsa_key";
+            how = "symlink";
+            configureParent = true;
+          }
         ];
 
         # Preserve user files

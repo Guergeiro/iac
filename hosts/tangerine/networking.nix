@@ -11,6 +11,7 @@ let
   allowedPeers = [
     "orange"
     "mango"
+    "pear"
   ];
 
   allowedPeersKeys = map (peer: builtins.readFile "${nix-secrets}/${peer}/wg_key.pub") allowedPeers;

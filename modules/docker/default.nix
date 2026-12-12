@@ -1,4 +1,3 @@
-{ ... }:
 {
   flake.nixosModules.docker =
     { host, ... }:
@@ -6,6 +5,10 @@
       inherit (host) username;
     in
     {
+      imports = [
+        ./_docker-images.nix
+      ];
+
       users.users.${username}.extraGroups = [ "docker" ];
 
       virtualisation.containers.enable = true;

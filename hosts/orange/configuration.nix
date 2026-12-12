@@ -41,7 +41,6 @@ in
         self.nixosModules.docker
         self.nixosModules.server
         self.nixosModules.security
-        self.nixosModules.ssh
       ];
 
       boot.loader.grub = {

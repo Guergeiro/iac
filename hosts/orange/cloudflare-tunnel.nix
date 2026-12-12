@@ -9,12 +9,6 @@ in
       hostname,
       ...
     }:
-    let
-      imageName = "cloudflare/cloudflared";
-      imageVersion = "2026.11.1";
-      image = "${imageName}:${imageVersion}";
-      imageFile = null;
-    in
     {
       age.secrets."${hostname}/cloudflare-tunnel.age".file =
         "${nix-secrets}/${hostname}/cloudflare-tunnel.age";
@@ -25,8 +19,7 @@ in
       };
 
       virtualisation.oci-containers.containers."cloudflare-tunnel" = {
-        image = image;
-        imageFile = imageFile;
+        image = config.docker-images.cloudflared;
         cmd = [
           "tunnel"
           "--no-autoupdate"

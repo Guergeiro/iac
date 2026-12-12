@@ -1,4 +1,3 @@
-{ ... }:
 {
   flake.nixosModules.server =
     {
@@ -12,6 +11,10 @@
       envVars = host.environment or { };
     in
     {
+      imports = [
+        ./_preservation/default.nix
+        ./_ssh/default.nix
+      ];
       nix.settings.trusted-users = [ "root" ];
 
       users.mutableUsers = false;
