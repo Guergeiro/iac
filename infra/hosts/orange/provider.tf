@@ -21,8 +21,3 @@ terraform {
 provider "cloudflare" {
   api_token = var.cf_api_token
 }
-
-provider "cloudflare" {
-  alias     = "page-rules"
-  api_token = var.cf_api_token_page_rules
-}

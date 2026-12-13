@@ -1,8 +1,15 @@
 { ... }:
 {
   flake.nixosModules."orange-homeassistant" =
-    { pkgs, config, ... }:
+    {
+      pkgs,
+      config,
+      host,
+      ...
+    }:
     let
+      envVars = host.environment or { };
+
       rootDir = "/root/homeassistant";
 
       haConfig = pkgs.writeText "configuration.yaml" ''
@@ -123,6 +130,14 @@
         extraOptions = [
           "--network=host"
         ];
+        labels = {
+          "traefik.enable" = "true";
+          "traefik.docker.network" = "proxy-network";
+          "traefik.http.services.homeassistant.loadbalancer.server.port" = "8123";
+
+          "traefik.http.routers.homeassistant.entrypoints" = "web";
+          "traefik.http.routers.homeassistant.rule" = "Host(`homeassistant.${envVars.BASE_DOMAIN}`)";
+        };
         customOptions = {
           startAt = "*-*-* 05:00:00";
           stopAt = "*-*-* 04:30:00";

@@ -268,11 +268,11 @@
         "vim-smartpairs": "vim-smartpairs"
       },
       "locked": {
-        "lastModified": 1796922964,
-        "narHash": "sha256-zpKRVqhzl6MeTLa52aB/o5X/808OlmvzWJuAKOsg0lU=",
+        "lastModified": 1797116648,
+        "narHash": "sha256-sn1WkPd/Qp5BYrJxrKtNwavuQv9cl0oGCtdvbysdaqk=",
         "ref": "refs/heads/master",
-        "rev": "fcf573fda99fd2a3c4813efa495955bc88916828",
-        "revCount": 558,
+        "rev": "3ea66a599f7e91830a32268efb1e46be7c317c0c",
+        "revCount": 564,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/guergeiro/dotfiles.git"
@@ -539,11 +539,11 @@
     "mattpocock-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1793456610,
-        "narHash": "sha256-3vhd77xfZjKUYJsIwPFevIZPUAzUgZXr0RYj5NQrBwk=",
+        "lastModified": 1797067257,
+        "narHash": "sha256-bP71OFKDmF7CRKS2glHeLjGwFMB/+DvgpOgayekyYTA=",
         "owner": "mattpocock",
         "repo": "skills",
-        "rev": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+        "rev": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
         "type": "github"
       },
       "original": {
@@ -699,11 +699,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794423237,
-        "narHash": "sha256-IcbvYh05IrxxGfST6uNl1fnAi7OIvh2fwCrmPBC8LLk=",
+        "lastModified": 1797105043,
+        "narHash": "sha256-HVJX3o+Xi+nYdvoBpiS3nmUJ9qA9x5z+3J2eERgnpzU=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "cc0cc1a52d8167096aa0aedcd8ace79a9228253d",
+        "rev": "6779ab5b6be25a839c7fdbc359e66b4ed98e18b2",
         "type": "github"
       },
       "original": {
@@ -847,11 +847,11 @@
     "superpowers-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1793744227,
-        "narHash": "sha256-rP5YsyGuPd9YSW/Fj3aukrq1bLuV+nwwQMK4JaZQgkI=",
+        "lastModified": 1797033615,
+        "narHash": "sha256-uAzQlxQtuWLyT1XQqm/NOSzkT5TXpQgWLH+tUWMiXSM=",
         "owner": "obra",
         "repo": "superpowers",
-        "rev": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
         "type": "github"
       },
       "original": {

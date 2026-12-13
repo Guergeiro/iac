@@ -35,6 +35,7 @@ in
         self.nixosModules."${hostname}-networking"
 
         self.nixosModules."${hostname}-cloudflare-tunnel"
+        self.nixosModules."${hostname}-traefik"
         self.nixosModules."${hostname}-homeassistant"
 
         self.nixosModules.nix
