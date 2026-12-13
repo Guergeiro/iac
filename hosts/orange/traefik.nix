@@ -4,7 +4,7 @@
     {
       garden.docker.networks."proxy-network".enable = true;
 
-      virtualisation.oci-containers.containers."traefik" = {
+      virtualisation.oci-containers.containers."proxy" = {
         image = config.docker-images.traefik;
         cmd = [
           "--global.checknewversion=false"
