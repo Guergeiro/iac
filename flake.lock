@@ -268,11 +268,11 @@
         "vim-smartpairs": "vim-smartpairs"
       },
       "locked": {
-        "lastModified": 1797116648,
-        "narHash": "sha256-sn1WkPd/Qp5BYrJxrKtNwavuQv9cl0oGCtdvbysdaqk=",
+        "lastModified": 1797240394,
+        "narHash": "sha256-dQPhUYQ3m/j1jXdILebm4u98D524U4KqqRadUBvEdTs=",
         "ref": "refs/heads/master",
-        "rev": "3ea66a599f7e91830a32268efb1e46be7c317c0c",
-        "revCount": 564,
+        "rev": "52677d3da8e05dfd76aeb9c38bb856f4ac66ca86",
+        "revCount": 566,
         "submodules": true,
         "type": "git",
         "url": "ssh://git@github.com/guergeiro/dotfiles.git"
