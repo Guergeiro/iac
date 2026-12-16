@@ -34,6 +34,7 @@ in
         self.nixosModules."${hostname}-networking"
         self.nixosModules."${hostname}-mazaltur"
 
+        self.nixosModules.garden
         self.nixosModules.nix
         self.nixosModules.docker
         self.nixosModules.server
