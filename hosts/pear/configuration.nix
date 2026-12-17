@@ -27,16 +27,15 @@ in
         agenix.nixosModules.default
         disko.nixosModules.disko
         preservation.nixosModules.default
-        self.nixosModules.garden
 
         self.nixosModules."${hostname}-hardware-configuration"
         self.nixosModules."${hostname}-disk-config"
         self.nixosModules."${hostname}-preservation"
         self.nixosModules."${hostname}-networking"
 
-        self.nixosModules."${hostname}-cloudflare-tunnel"
         self.nixosModules."${hostname}-homeassistant"
 
+        self.nixosModules.garden
         self.nixosModules.nix
         self.nixosModules.docker
         self.nixosModules.server

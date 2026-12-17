@@ -46,5 +46,7 @@ in
           }
         ];
       };
+
+      garden.services.proxy.enable = true;
     };
 }
