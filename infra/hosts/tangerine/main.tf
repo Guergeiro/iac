@@ -67,20 +67,6 @@ resource "cloudflare_dns_record" "records_zone_a" {
   comment = join(" - ", var.tags)
 }
 
-resource "cloudflare_dns_record" "records_zone_b" {
-  for_each = {
-    "A"    = hcloud_primary_ip.ipv4.ip_address
-    "AAAA" = cidrhost(hcloud_primary_ip.ipv6.ip_network, 1)
-  }
-  zone_id = var.zone_b.zone_id
-  type    = each.key
-  name    = "tangerine.${var.zone_b.domain}"
-  content = each.value
-  ttl     = 1
-  proxied = false
-  comment = join(" - ", var.tags)
-}
-
 locals {
   master_key_location = "${var.secrets_location}/id_ed25519.pub"
   ssh_keys = {
