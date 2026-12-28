@@ -2,8 +2,9 @@
 let
   vars = [
     "cf_api_token"
-    "cf_api_token_page_rules"
     "hetzner_api_token"
+    "aws_access_key_id"
+    "aws_secret_access_key"
   ];
 
   secrets = [

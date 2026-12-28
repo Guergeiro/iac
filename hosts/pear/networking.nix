@@ -47,6 +47,20 @@ in
         ];
       };
 
-      garden.services.proxy.enable = true;
+      # Enable bluetooth
+      hardware.bluetooth = {
+        enable = true;
+        powerOnBoot = true;
+        settings = {
+          General = {
+            Experimental = true;
+          };
+        };
+      };
+
+      garden.services.proxy = {
+        enable = true;
+        forceIPv4 = true;
+      };
     };
 }

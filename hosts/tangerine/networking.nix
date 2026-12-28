@@ -15,6 +15,8 @@ let
   ];
 
   allowedPeersKeys = map (peer: builtins.readFile "${nix-secrets}/${peer}/wg_key.pub") allowedPeers;
+
+  wgPort = 51820;
 in
 {
   flake.nixosModules."tangerine-networking" =
@@ -48,7 +50,7 @@ in
       networking.nat.externalInterface = networkInterface;
       networking.nat.internalInterfaces = [ wgInterface ];
       networking.firewall = {
-        allowedUDPPorts = [ 51820 ];
+        allowedUDPPorts = [ wgPort ];
       };
 
       networking.wg-quick.interfaces.${wgInterface} = {
@@ -57,7 +59,7 @@ in
           "${wireguardIpv6Address}::1/64"
         ];
 
-        listenPort = 51820;
+        listenPort = wgPort;
 
         postUp = ''
           ${pkgs.iptables}/bin/iptables -A FORWARD -i ${wgInterface} -j ACCEPT
@@ -73,11 +75,6 @@ in
           ${pkgs.iptables}/bin/ip6tables -t nat -D POSTROUTING -s ${wireguardIpv6Address}::/64 -o ${networkInterface} -j MASQUERADE
         '';
 
-        # Path to the private key file.
-        #
-        # Note: The private key can also be included inline via the privateKey option,
-        # but this makes the private key world-readable; thus, using privateKeyFile is
-        # recommended.
         privateKeyFile = config.age.secrets.wg_key.path;
 
         peers = lib.imap1 (i: peer: {

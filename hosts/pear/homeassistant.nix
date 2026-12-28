@@ -1,8 +1,15 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.nixosModules."pear-homeassistant" =
-    { pkgs, config, ... }:
+    {
+      pkgs,
+      config,
+      host,
+      ...
+    }:
     let
+      envVars = host.environment or { };
+
       rootDir = "/root/homeassistant";
 
       haConfig = pkgs.writeText "configuration.yaml" ''
@@ -36,10 +43,27 @@
         tts: !include tts.yaml
         wake_on_lan:
         backup:
+
+        alexa:
+          smart_home:
+            endpoint: !secret amazon_endpoint
+            client_id: !secret amazon_client_id
+            client_secret: !secret amazon_client_secret
+
+        tuya_smart_ir_ac:
+          access_id: !secret tuya_access_id
+          access_secret: !secret tuya_access_secret
+          country: !secret tuya_country
       '';
 
     in
     {
+      age.secrets."homeassistant-secrets" = {
+        file = "${inputs.nix-secrets}/pear/homeassistant/secrets.age";
+        path = "/persistent/root/homeassistant/config/secrets.yaml";
+        symlink = false;
+      };
+
       garden.borgbackup.jobs."homeassistant" = {
         paths = [ "/root/homeassistant" ];
         startAt = "*-*-* 04:40:00";
@@ -112,6 +136,7 @@
           ])
           ++ [
             "/run/udev:/run/udev:ro"
+            "/run/dbus:/run/dbus:ro"
           ];
         environment = {
           DISABLE_JEMALLOC = "true";
@@ -123,6 +148,14 @@
         extraOptions = [
           "--network=host"
         ];
+        labels = {
+          "traefik.enable" = "true";
+          "traefik.docker.network" = "proxy-network";
+          "traefik.http.services.homeassistant.loadbalancer.server.port" = "8123";
+
+          "traefik.http.routers.homeassistant.entrypoints" = "web";
+          "traefik.http.routers.homeassistant.rule" = "Host(`homeassistant.${envVars.BASE_DOMAIN}`)";
+        };
         customOptions = {
           startAt = "*-*-* 05:00:00";
           stopAt = "*-*-* 04:30:00";

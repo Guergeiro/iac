@@ -66,18 +66,6 @@ in
       programs.nm-applet.enable = true;
       services.wg-netmanager.enable = true;
 
-      # Enable bluetooth
-      hardware.bluetooth = {
-        enable = true;
-        powerOnBoot = true;
-        settings = {
-          General = {
-            Experimental = true;
-          };
-        };
-      };
-      services.blueman.enable = true;
-
       # Set your time zone.
       time.timeZone = "Europe/Lisbon";
 

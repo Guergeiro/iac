@@ -18,9 +18,11 @@
         "usbhid"
         "usb_storage"
         "sd_mod"
+        "sr_mod"
+        "rtsx_pci_sdmmc"
       ];
-      boot.initrd.kernelModules = [ ];
-      boot.kernelModules = [ ];
+      boot.initrd.kernelModules = [ "dm-snapshot" ];
+      boot.kernelModules = [ "kvm-intel" ];
       boot.extraModulePackages = [ ];
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

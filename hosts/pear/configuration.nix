@@ -59,6 +59,16 @@ in
         EDITOR = "${pkgs.neovim}/bin/nvim";
       };
 
+      services.upower = {
+        enable = true;
+        ignoreLid = true;
+      };
+      services.logind.settings.Login = {
+        HandleLidSwitch = "ignore";
+        HandleLidSwitchExternalPower = "ignore";
+        HandleLidSwitchDocked = "ignore";
+      };
+
       users.users.${username} = {
         isNormalUser = true;
         # initialPassword = "12345"; # This is a placeholder password. Generate one after with mkpasswd

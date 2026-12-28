@@ -2,6 +2,7 @@
   flake.nixosModules."pear-disk-config" = {
     fileSystems."/nix".neededForBoot = true;
     fileSystems."/persistent".neededForBoot = true; # sometimes needed too
+    fileSystems."/home".neededForBoot = true;
 
     disko.devices.nodev = {
       "/" = {
@@ -14,7 +15,7 @@
     };
 
     disko.devices.disk.main = {
-      device = "/dev/disk/by-id/ata-TOSHIBA_THNSNH128GCST_14FS10X2TORY";
+      device = "/dev/disk/by-id/ata-SAMSUNG_MZHPU256HCGL-00004_S1NCNYAF601044";
       type = "disk";
 
       content.type = "gpt";
@@ -38,7 +39,7 @@
       };
 
       content.partitions.swap = {
-        size = "3G";
+        size = "16G";
 
         content = {
           type = "swap";
@@ -69,6 +70,33 @@
                 "noatime"
               ];
               mountpoint = "/nix";
+            };
+          };
+        };
+      };
+    };
+
+    disko.devices.disk.hdd = {
+      device = "/dev/disk/by-id/ata-ST1500LM006_HN-M151RAD_S35LJ9CG200068";
+      type = "disk";
+
+      content.type = "gpt";
+
+      content.partitions.root = {
+        name = "root";
+        size = "100%";
+
+        content = {
+          type = "btrfs";
+          extraArgs = [ "-f" ];
+
+          subvolumes = {
+            "/home" = {
+              mountOptions = [
+                "subvol=home"
+                "noatime"
+              ];
+              mountpoint = "/home";
             };
           };
         };
