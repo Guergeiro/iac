@@ -67,37 +67,35 @@ resource "cloudflare_dns_record" "records_zone_a" {
   comment = join(" - ", var.tags)
 }
 
+resource "cloudflare_dns_record" "records_zone_b" {
+  for_each = {
+    "A"    = hcloud_primary_ip.ipv4.ip_address
+    "AAAA" = cidrhost(hcloud_primary_ip.ipv6.ip_network, 1)
+  }
+  zone_id = var.zone_b.zone_id
+  type    = each.key
+  name    = "tangerine.${var.zone_b.domain}"
+  content = each.value
+  ttl     = 1
+  proxied = false
+  comment = join(" - ", var.tags)
+}
+
 locals {
   master_key_location = "${var.secrets_location}/id_ed25519.pub"
-  authorized_keys = {
-    "host-orange" = "${var.secrets_location}/orange/ssh_host_ed25519_key.pub"
-    "master"      = local.master_key_location
+  ssh_keys = {
+    "master" = local.master_key_location
   }
+  backups_authorized_keys = merge({
+    "host-orange" = "${var.secrets_location}/orange/ssh_host_ed25519_key.pub"
+    "host-pear"   = "${var.secrets_location}/pear/ssh_host_ed25519_key.pub"
+  }, local.ssh_keys)
 }
 
 resource "hcloud_ssh_key" "main" {
-  for_each   = local.authorized_keys
+  for_each   = local.ssh_keys
   name       = each.key
   public_key = file(each.value)
-}
-
-# Convert the SSH key to RFC4716 format for Hetzner
-resource "terraform_data" "convert_key" {
-  for_each = local.authorized_keys
-  triggers_replace = [
-    filemd5(each.value)
-  ]
-
-  provisioner "local-exec" {
-    command = "ssh-keygen -e -f ${each.value} > id_rfc_${basename(each.value)}"
-  }
-}
-
-# 2. Read the generated file once the command finishes
-data "local_file" "rfc4716_key" {
-  for_each   = local.authorized_keys
-  filename   = "id_rfc_${basename(each.value)}"
-  depends_on = [terraform_data.convert_key]
 }
 
 # Hetzner doesn't provide wo password
@@ -114,7 +112,7 @@ resource "hcloud_storage_box" "backups" {
   # required
   password = random_password.backups_password.result
 
-  ssh_keys = concat([for key in hcloud_ssh_key.main : key.public_key], [for key in data.local_file.rfc4716_key : key.content])
+  ssh_keys = [for key in hcloud_ssh_key.main : key.public_key]
 
   access_settings = {
     ssh_enabled          = true
@@ -136,5 +134,28 @@ resource "hcloud_storage_box" "backups" {
     ]
 
     prevent_destroy = true
+  }
+}
+
+# Upload keys on already created storage box
+resource "terraform_data" "storage_box_ssh_key_sync" {
+  for_each = local.backups_authorized_keys
+  input    = filemd5(each.value)
+
+  triggers_replace = [
+    hcloud_storage_box.backups.id,
+    filemd5(each.value)
+  ]
+
+  depends_on = [
+    hcloud_storage_box.backups,
+  ]
+
+  provisioner "local-exec" {
+    command = <<-EOT
+      ssh -p 23 -o 'StrictHostKeyChecking=no' \
+        ${hcloud_storage_box.backups.username}@${hcloud_storage_box.backups.server} \
+        install-ssh-key < ${each.value}
+    EOT
   }
 }

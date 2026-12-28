@@ -31,6 +31,21 @@ variable "services" {
   default = {}
 }
 
+variable "aws_access_key_id" {
+  type      = string
+  sensitive = true
+}
+
+variable "aws_secret_access_key" {
+  type      = string
+  sensitive = true
+}
+
+variable "homeassistant_event_source_token" {
+  type      = string
+  sensitive = true
+}
+
 variable "tags" {
   default = ["owner:terraform", "repository:iac"]
 }

@@ -4,6 +4,22 @@ terraform {
       source  = "cloudflare/cloudflare"
       version = "5.28.1"
     }
+    aws = {
+      source  = "hashicorp/aws"
+      version = "6.75.0"
+    }
+    http = {
+      source  = "hashicorp/http"
+      version = "3.6.3"
+    }
+    archive = {
+      source  = "hashicorp/archive"
+      version = "2.8.1"
+    }
+    local = {
+      source  = "hashicorp/local"
+      version = "2.9.1"
+    }
   }
 
   backend "s3" {
@@ -20,4 +36,10 @@ terraform {
 
 provider "cloudflare" {
   api_token = var.cf_api_token
+}
+
+provider "aws" {
+  region     = "us-east-1"
+  access_key = var.aws_access_key_id
+  secret_key = var.aws_secret_access_key
 }
