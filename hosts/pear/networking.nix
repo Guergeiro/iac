@@ -26,8 +26,8 @@ in
 
       networking.wg-quick.interfaces.${wgInterface} = {
         address = [
-          "${wireguardIpv4Address}.3/24"
-          "${wireguardIpv6Address}::3/64"
+          "${wireguardIpv4Address}.4/24"
+          "${wireguardIpv6Address}::4/64"
         ];
         privateKeyFile = config.age.secrets.wg_key.path;
 
