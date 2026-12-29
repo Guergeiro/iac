@@ -1,0 +1,9 @@
+services:
+  homeassistant:
+    image: homeassistant/home-assistant:2026.12.3
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+  postgres:
+    image: bitnamilegacy/postgresql:15.10.0
+  traefik:
+    image: traefik:v3.8.3
