@@ -33,10 +33,10 @@
         };
       };
       systemd.timers."scheduled-reboot" = {
-        description = "Timer to reboot the system at 4:55 am.";
+        description = "Timer to reboot the system at 5:00 am.";
         wantedBy = [ "timers.target" ];
         timerConfig = {
-          OnCalendar = "*-*-* 04:55:00";
+          OnCalendar = "*-*-* 05:00:00";
           Unit = "scheduled-reboot.service";
           Persistent = true;
         };

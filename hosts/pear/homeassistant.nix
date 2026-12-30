@@ -66,7 +66,7 @@
 
       garden.borgbackup.jobs."homeassistant" = {
         paths = [ "/root/homeassistant" ];
-        startAt = "*-*-* 04:40:00";
+        startAt = "*-*-* 04:42:00";
       };
 
       garden.docker.networks."homeassistant".enable = true;
@@ -86,7 +86,7 @@
         description = "Timer to prune old media files from Home Assistant.";
         wantedBy = [ "timers.target" ];
         timerConfig = {
-          OnCalendar = "*-*-* 04:35:00";
+          OnCalendar = "*-*-* 04:41:00";
           Unit = "prune-old-media.service";
           Persistent = true;
         };
@@ -157,8 +157,8 @@
           "traefik.http.routers.homeassistant.rule" = "Host(`homeassistant.${envVars.BASE_DOMAIN}`)";
         };
         customOptions = {
-          startAt = "*-*-* 05:00:00";
-          stopAt = "*-*-* 04:30:00";
+          startAt = "*-*-* 04:55:00";
+          stopAt = "*-*-* 04:40:00";
           dependsOnService = [
             "upsert-homeassistant-config"
           ];
