@@ -11,6 +11,7 @@
       ./_borgbackup/default.nix
       ./_docker/default.nix
       ./_proxy/default.nix
+      ./_wireguard/default.nix
     ];
   };
 }

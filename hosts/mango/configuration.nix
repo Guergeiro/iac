@@ -35,6 +35,8 @@ in
         self.nixosModules.waydroid
         self.nixosModules.workstation
         self.nixosModules.docker
+
+        self.nixosModules.garden
       ];
 
       age.identityPaths = [
